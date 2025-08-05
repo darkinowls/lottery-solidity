@@ -1,5 +1,8 @@
 {
   "name": "hardhat-project",
+  "scripts": {
+    "deploy": "hardhat ignition deploy ./ignition/modules/Lottery.ts --network sepolia"
+  },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox-viem": "^4.1.0",
     "hardhat": "^2.26.1"

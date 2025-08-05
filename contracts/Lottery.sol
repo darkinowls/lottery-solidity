@@ -20,7 +20,7 @@ contract Lottery {
         return inGame[player];
     }
 
-    function getPlayerNumber() public restricted view returns (uint)  {
+    function getPlayerNumber() public view returns (uint)  {
         return players.length;
     }
 
@@ -32,6 +32,9 @@ contract Lottery {
         inGame[msg.sender] = currentGameId;
     }
 
+    function isPlayerInside() public view returns (bool) {
+        return inGame[msg.sender] == currentGameId;
+    }
 
     modifier restricted(){
         require(msg.sender == manager, "Only manager do it");
